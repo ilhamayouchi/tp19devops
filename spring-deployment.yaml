@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spring-demo
+  template:
+    metadata:
+      labels:
+        app: spring-demo
+    spec:
+      containers:
+        - name: spring-demo
+          image: spring-demo:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: mysql-pass, key: app-password}
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /users, port: 8080}
+            periodSeconds: 4
+            timeoutSeconds: 5

@@ -1,0 +1,40 @@
+name: Persistance MySQL
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'captures/**']
+permissions:
+  contents: read
+jobs:
+  stockage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp clean package
+      - run: docker build -t spring-demo:1.0 .
+      - uses: medyagh/setup-minikube@latest
+        with:
+          driver: docker
+          memory: 5000m
+      - run: |
+          set -o pipefail
+          minikube image load spring-demo:1.0
+          mkdir captures
+          bash test.sh | tee captures/tests.txt
+      - if: failure()
+        run: |
+          kubectl -n tp19 get pods,pvc
+          kubectl -n tp19 get events --sort-by=.lastTimestamp | tail -15
+          kubectl -n tp19 logs -l app=spring-demo --tail=25
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: captures/
