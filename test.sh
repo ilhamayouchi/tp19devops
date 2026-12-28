@@ -24,7 +24,7 @@ k get pvc
 kubectl describe pv pv-mysql > captures/pv.txt
 k describe pvc pvc-mysql pvc-dynamic > captures/pvc.txt
 printf 'password=%s\napp-password=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" | k create secret generic mysql-pass --from-env-file=/dev/stdin
-sql() { k exec "$1" -- sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -N -e "$1"' sh "$2"; }
+sql() { k exec "$1" -- sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -N -e "$1"' sh "$2"; }
 pod mysql-test mysql-test
 sql mysql-test 'CREATE DATABASE testdb; SHOW DATABASES;'
 k delete pod mysql-test
@@ -49,7 +49,11 @@ k delete pod -l app=spring-demo
 k rollout status deployment/spring-demo --timeout=300s
 snapshot apres-spring
 k scale deployment mysql-deploy --replicas=0
-k wait --for=delete pod -l app=mysql --timeout=150s
+for i in {1..150}; do
+  if [[ -z $(k get pods -l app=mysql -o name) ]]; then break; fi
+  sleep 1
+done
+test -z "$(k get pods -l app=mysql -o name)"
 k scale deployment mysql-deploy --replicas=1
 k rollout status deployment/mysql-deploy --timeout=300s
 sql deployment/mysql-deploy 'SHOW DATABASES;' | grep -Fx testdb
@@ -57,3 +61,4 @@ sql deployment/mysql-deploy 'SELECT name FROM demo.users;' | grep -Fx Alice
 k wait --for=condition=Ready pod -l app=spring-demo --timeout=150s
 snapshot apres-mysql
 k get pvc
+
