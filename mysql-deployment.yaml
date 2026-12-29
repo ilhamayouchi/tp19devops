@@ -31,6 +31,10 @@ spec:
                 secretKeyRef: {name: mysql-pass, key: app-password}
           ports:
             - containerPort: 3306
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "MYSQL_PWD=$MYSQL_ROOT_PASSWORD mysqladmin -h 127.0.0.1 -uroot shutdown && sleep 3"]
           readinessProbe:
             exec:
               command: ["sh", "-c", "MYSQL_PWD=$MYSQL_PASSWORD mysql -h 127.0.0.1 -u demoapp demo -e 'SELECT 1'"]

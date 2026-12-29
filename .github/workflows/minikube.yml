@@ -27,7 +27,7 @@ jobs:
       - run: |
           set -o pipefail
           minikube image load spring-demo:1.0
-          mkdir captures
+          mkdir -p captures
           bash test.sh | tee captures/tests.txt
       - if: failure()
         run: |
