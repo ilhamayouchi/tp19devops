@@ -22,6 +22,7 @@ jobs:
       - uses: medyagh/setup-minikube@latest
         with:
           driver: docker
+          kubernetes-version: v1.34.1
           memory: 5000m
       - run: |
           set -o pipefail
@@ -38,3 +39,4 @@ jobs:
         with:
           name: captures
           path: captures/
+
