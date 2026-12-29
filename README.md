@@ -33,3 +33,13 @@ kubectl -n tp19 port-forward service/spring-service 8080:80
 ```
 
 Ouvrir [localhost:8080/users](http://localhost:8080/users). Le PV passe de Available à Bound lorsque Kubernetes le lie au PVC.
+
+## Résultats sur Minikube
+
+[Exécution réussie sur GitHub Actions](https://github.com/ilhamayouchi/tp19devops/actions/runs/52531685208) · [Journal du test](captures/tests.txt)
+
+Le fichier témoin sur emptyDir disparaît après remplacement du Pod. Les deux PVC passent à Bound. La base testdb survit au remplacement de mysql-test. L’API renvoie Alice avec le même identifiant (1) à chaque étape.
+
+| Avant | Après remplacement de Spring Boot | Après remplacement de MySQL |
+|---|---|---|
+| ![Avant](captures/avant.png) | ![Spring](captures/apres-spring.png) | ![MySQL](captures/apres-mysql.png) |

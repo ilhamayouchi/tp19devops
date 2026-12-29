@@ -1,0 +1,99 @@
+namespace/tp19 created
+pod/demo-emptydir created
+pod/demo-emptydir condition met
+pod "demo-emptydir" deleted from tp19 namespace
+pod/demo-emptydir created
+pod/demo-emptydir condition met
+emptyDir : fichier perdu après remplacement du Pod
+pod "demo-emptydir" deleted from tp19 namespace
+persistentvolume/pv-mysql created
+persistentvolume/pv-mysql condition met
+NAME       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pv-mysql   10Gi       RWO            Retain           Available           manual         <unset>                          0s
+storageclass.storage.k8s.io/fast-ssd created
+persistentvolumeclaim/pvc-mysql created
+persistentvolumeclaim/pvc-dynamic created
+persistentvolumeclaim/pvc-mysql condition met
+persistentvolumeclaim/pvc-dynamic condition met
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM              STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pv-mysql                                   10Gi       RWO            Retain           Bound    tp19/pvc-mysql     manual         <unset>                          1s
+pvc-2572640c-9e5a-4cc0-9c99-e9e83d154b65   5Gi        RWO            Delete           Bound    tp19/pvc-dynamic   fast-ssd       <unset>                          0s
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+pvc-dynamic   Bound    pvc-2572640c-9e5a-4cc0-9c99-e9e83d154b65   5Gi        RWO            fast-ssd       <unset>                 0s
+pvc-mysql     Bound    pv-mysql                                   10Gi       RWO            manual         <unset>                 0s
+secret/mysql-pass created
+pod/mysql-test created
+pod/mysql-test condition met
+demo
+information_schema
+mysql
+performance_schema
+sys
+testdb
+pod "mysql-test" deleted from tp19 namespace
+pod/mysql-test created
+pod/mysql-test condition met
+testdb
+pod "mysql-test" deleted from tp19 namespace
+service/mysql-service created
+deployment.apps/mysql-deploy created
+Waiting for deployment "mysql-deploy" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql-deploy" successfully rolled out
+service/spring-service created
+deployment.apps/spring-demo created
+Waiting for deployment "spring-demo" rollout to finish: 0 of 1 updated replicas are available...
+deployment "spring-demo" successfully rolled out
+true
+true
+[
+  {
+    "id": 1,
+    "name": "Alice"
+  }
+]
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/mysql-deploy-cdbd496cd-7dswr   1/1     Running   0          9s    10.244.0.7   minikube   <none>           <none>
+pod/spring-demo-7bcc8f5dff-2qg9k   1/1     Running   0          8s    10.244.0.8   minikube   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/mysql-service    ClusterIP   10.106.134.65   <none>        3306/TCP       9s    app=mysql
+service/spring-service   NodePort    10.101.213.88   <none>        80:32759/TCP   8s    app=spring-demo
+pod "spring-demo-7bcc8f5dff-2qg9k" deleted from tp19 namespace
+Waiting for deployment "spring-demo" rollout to finish: 0 of 1 updated replicas are available...
+deployment "spring-demo" successfully rolled out
+[
+  {
+    "id": 1,
+    "name": "Alice"
+  }
+]
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/mysql-deploy-cdbd496cd-7dswr   1/1     Running   0          26s   10.244.0.7   minikube   <none>           <none>
+pod/spring-demo-7bcc8f5dff-hhg9c   1/1     Running   0          7s    10.244.0.9   minikube   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/mysql-service    ClusterIP   10.106.134.65   <none>        3306/TCP       26s   app=mysql
+service/spring-service   NodePort    10.101.213.88   <none>        80:32759/TCP   25s   app=spring-demo
+deployment.apps/mysql-deploy scaled
+deployment.apps/mysql-deploy scaled
+Waiting for deployment "mysql-deploy" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql-deploy" successfully rolled out
+testdb
+Alice
+pod/spring-demo-7bcc8f5dff-hhg9c condition met
+[
+  {
+    "id": 1,
+    "name": "Alice"
+  }
+]
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/mysql-deploy-cdbd496cd-jr68z   1/1     Running   0          3s    10.244.0.10   minikube   <none>           <none>
+pod/spring-demo-7bcc8f5dff-hhg9c   1/1     Running   0          15s   10.244.0.9    minikube   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/mysql-service    ClusterIP   10.106.134.65   <none>        3306/TCP       34s   app=mysql
+service/spring-service   NodePort    10.101.213.88   <none>        80:32759/TCP   33s   app=spring-demo
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+pvc-dynamic   Bound    pvc-2572640c-9e5a-4cc0-9c99-e9e83d154b65   5Gi        RWO            fast-ssd       <unset>                 69s
+pvc-mysql     Bound    pv-mysql                                   10Gi       RWO            manual         <unset>                 69s
